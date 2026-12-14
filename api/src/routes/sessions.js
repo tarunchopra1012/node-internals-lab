@@ -31,7 +31,12 @@ function buildFilter(query) {
   if (query.genre) filter['title.genres'] = query.genre;
   if (query.type) filter['title.type'] = query.type;
   if (query.quality) filter['playback.quality'] = query.quality;
-  if (query.completed !== undefined) filter['playback.completed'] = query.completed === 'true';
+  if (query.completed !== undefined) {
+    if (query.completed !== 'true' && query.completed !== 'false') {
+      throw badRequest('completed must be "true" or "false"');
+    }
+    filter['playback.completed'] = query.completed === 'true';
+  }
 
   if (query.from || query.to) {
     filter.startedAt = {};

@@ -1,6 +1,6 @@
 // Generates a heavy OTT viewing-sessions dataset as one JSON array.
 // Usage: npm run generate -- --count 100000 [--out /data/viewing-sessions.json]
-import { createWriteStream } from 'node:fs';
+import { createWriteStream, mkdirSync } from 'node:fs';
 import { once } from 'node:events';
 import path from 'node:path';
 import { faker } from '@faker-js/faker';
@@ -154,6 +154,7 @@ function makeSession(i) {
 }
 
 const started = Date.now();
+mkdirSync(path.dirname(OUT), { recursive: true });
 const out = createWriteStream(OUT);
 
 out.write('[\n');

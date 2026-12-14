@@ -32,9 +32,12 @@ const server = app.listen(port, () => {
   console.log(`API listening on http://localhost:${port}`);
 });
 
+let shuttingDown = false;
 async function shutdown(signal) {
+  if (shuttingDown) return;
+  shuttingDown = true;
   console.log(`${signal} received, shutting down`);
-  server.close();
+  await new Promise((resolve) => server.close(resolve));
   await closeDb();
   process.exit(0);
 }
