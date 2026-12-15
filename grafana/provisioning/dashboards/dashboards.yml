@@ -1,0 +1,9 @@
+apiVersion: 1
+
+providers:
+  - name: node-internals-lab
+    folder: Node Internals Lab
+    type: file
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards

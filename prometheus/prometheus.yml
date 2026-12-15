@@ -1,0 +1,10 @@
+global:
+  # Fast scrape so short event-loop / latency spikes are visible.
+  scrape_interval: 2s
+  evaluation_interval: 2s
+
+scrape_configs:
+  - job_name: ott-lab-api
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['api:3000']

@@ -103,3 +103,56 @@ We are "Done" when I no longer need notes to recall these concepts, and I can pa
   - Why Node.js is/isn't good for an OTT platform (I/O-heavy streaming/metadata vs. CPU-heavy video transcoding).
   - The exact nuance of single-threaded JS execution vs. libuv/V8 background threads vs. `worker_threads` vs. `Cluster` (multi-process).
   - How Node.js actually achieves asynchronicity under the hood (beyond just saying "`async`/`await`").
+
+---
+
+## 5. Where I Am & How We Work (added 2026-12-15)
+
+### Where I am
+
+- 13+ years in software, 5 of them shipping Node.js: Express, NestJS, REST APIs, third-party integrations, after coming from PHP.
+- My way into any project has always been: **scan the architecture → learn what was built → smoke test → start building features after 2–3 days.** It works on the job.
+- It is hurting me in interviews. After AI, nobody asks coding questions. They ask about Node.js architecture, the event loop, V8 heap vs. RSS, the asynchronous nature of Node, single vs. multi-threaded, microtasks vs. macrotasks, GC time by type, HTTP request rate and p95/p99 latency, and why Node over PHP (and where Node fits better). At 13+ years they expect me to walk through these confidently, with real incidents.
+- **My gap is not knowledge. It is names plus a story** for things I have already seen in production.
+- Stages 1–2 were built for me in one go and felt overwhelming, like my original 2-day Node.js knowledge transfer. Don't repeat that.
+
+### The method: my own onboarding method, one step at a time
+
+Every experiment runs like joining a new project:
+
+1. **Scan:** show me only the 1–2 files that matter today, and tell me which files I can ignore.
+2. **Smoke test:** I run one command and watch **one** Grafana panel (name it for me).
+3. **Break it:** I make one small change myself (≤ 10 lines). Never dump whole files on me.
+4. **Name it:** only now attach the official term, tied to what I just saw, and bridged to how PHP behaves.
+5. **Say it:** I give a 30-second answer, you push back as a skeptical interviewer, then we write the one-pager.
+
+### Session rules
+
+- One concept per session, about 60–90 minutes.
+- Stop after each step and wait for me to report back.
+- If I say "too much", cut scope. Never add more.
+- Keep explanations short and plain. Use my own lab data (numbers, panels, logs) as the example, not generic ones.
+
+### Interview question → where the lab answers it
+
+| Interview question                       | Answered in                                |
+| ---------------------------------------- | ------------------------------------------ |
+| Node.js architecture                     | Exp 1 (process & threads) + Exp 5 (libuv)  |
+| Event loop                               | Exp 3 (Event Loop Lag panel)               |
+| Microtasks vs. macrotasks                | Exp 3, microtask step                      |
+| Asynchronous nature of Node              | Exp 3 + Exp 4                              |
+| Single- or multi-threaded?               | Exp 1 + Exp 7                              |
+| V8 heap vs. RSS                          | Exp 6 (Heap vs. RSS panel)                 |
+| GC time by GC type                       | Exp 6 (GC panel + `--trace-gc`)            |
+| HTTP request rate, p95/p99 latency       | Session 0, then reused in every experiment |
+| Node vs. PHP, and where Node fits better | PHP bridge in every lab, plus Phase 5      |
+
+### Using the superpowers plugin here
+
+- I don't call skills myself. I talk normally and Claude picks the right one.
+- The ones I'll notice:
+  - _brainstorming_ asks before building anything new.
+  - _systematic-debugging_ steps in when something breaks.
+  - _verification-before-completion_ means Claude proves it works before saying "done".
+- If a skill makes things heavier, I say **"skip the process"** and Claude goes straight to the step.
+- No `docs/superpowers/` spec or plan files in this repo. This section is the saved design.

@@ -2,11 +2,15 @@ import express from 'express';
 import { connectDb, pingDb, closeDb } from './db.js';
 import importRouter from './routes/import.js';
 import sessionsRouter from './routes/sessions.js';
+import { httpMetrics, metricsHandler } from './metrics.js';
 
 const app = express();
 const port = Number(process.env.PORT ?? 3000);
 
+app.use(httpMetrics);
 app.use(express.json({ limit: '500mb' }));
+
+app.get('/metrics', metricsHandler);
 
 app.get('/health', async (req, res) => {
   const mongo = await pingDb().catch(() => false);

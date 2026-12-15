@@ -6,11 +6,16 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "generate": "node scripts/generate-dataset.js"
+    "generate": "node scripts/generate-dataset.js",
+    "load:sessions": "node scripts/load-sessions.js"
   },
   "dependencies": {
     "@faker-js/faker": "^9.0.0",
     "express": "^5.1.0",
-    "mongodb": "^6.10.0"
+    "mongodb": "^6.10.0",
+    "prom-client": "^15.1.3"
+  },
+  "devDependencies": {
+    "autocannon": "^9.0.0"
   }
 }

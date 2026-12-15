@@ -27,6 +27,8 @@ Instead of toy `setTimeout` snippets, this lab uses a realistic **OTT Viewing Se
 │   └── src/                 # Server, DB connection, and API routes
 ├── data/                    # Generated JSON datasets (gitignored)
 ├── notes/                   # "Lab-to-Interview" 1-page summaries per concept
+├── grafana/                 # Provisioned datasource + "Node.js Internals Lab" dashboard
+├── prometheus/              # Prometheus scrape config
 ├── docker-compose.yml       # Full local stack
 ├── progress.md              # Lab checklist & experiment roadmap
 └── CLAUDE.md                # AI mentor & lab guidelines
@@ -76,6 +78,22 @@ curl -s 'localhost:3000/api/sessions?q=beyond&limit=5'
 
 # Date range + sorting
 curl -s 'localhost:3000/api/sessions?from=2026-06-01&to=2026-06-30&sort=-watchedSeconds&limit=5'
+```
+
+### 6. Observability & load testing
+
+| Service    | URL                           | Notes                                                   |
+| :--------- | :---------------------------- | :------------------------------------------------------ |
+| Metrics    | http://localhost:3000/metrics | `prom-client` default + HTTP metrics                    |
+| Prometheus | http://localhost:9090         | Scrapes `api:3000/metrics` every 2s                     |
+| Grafana    | http://localhost:3001         | `admin` / `admin` → dashboard **Node.js Internals Lab** |
+
+```bash
+# Smoke load test against GET /api/sessions (random mix of list/filter/search queries)
+docker compose exec api npm run load:sessions -- --connections 100 --duration 60
+
+# Or hammer one fixed query
+docker compose exec api npm run load:sessions -- --connections 200 --duration 30 --path '/api/sessions?q=beyond&limit=20'
 ```
 
 ---
